@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Trap | Think Before You Trust</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+            background: #1c293d;
+            border: 1px solid #34445c;
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .brand {
+            color: #a78bfa;
+            font-size: 14px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 { font-size: 36px; margin-bottom: 8px; }
+        h2 { font-size: 20px; color: #c4b5fd; }
+
+        .description {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .scenario {
+            background: #29384e;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 26px 0;
+            line-height: 1.7;
+        }
+
+        .tag {
+            color: #fbbf24;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #53627a;
+            border-radius: 10px;
+            background: #26364d;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: #51418b;
+            border-color: #a78bfa;
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #29384e;
+            line-height: 1.7;
+        }
+
+        .safe { border-left: 4px solid #22c55e; }
+        .unsafe { border-left: 4px solid #f59e0b; }
+
+        footer {
+            margin-top: 28px;
+            color: #94a3b8;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 500px) {
+            .container { padding: 22px; }
+            h1 { font-size: 29px; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="brand">CYBERSECURITY AWARENESS</div>
+
+        <h1>Trust Trap</h1>
+        <h2>Think Before You Trust.</h2>
+
+        <p class="description">
+            Test your ability to recognize social engineering
+            and make safer digital decisions.
+        </p>
+
+        <section class="scenario">
+            <span class="tag">TRAINING SCENARIO 01</span>
+            <h3>{{ scenario.title }}</h3>
+            <p>{{ scenario.message }}</p>
+            <strong>What would you do?</strong>
+        </section>
+
+        <form method="POST">
+            {% for value, label in scenario.options %}
+                <button class="option" type="submit"
+                        name="answer" value="{{ value }}">
+                    {{ label }}
+                </button>
+            {% endfor %}
+        </form>
+
+        {% if result %}
+        <section class="result {{ 'safe' if result[2] else 'unsafe' }}">
+            <h3>{{ result[0] }}</h3>
+            <p>{{ result[1] }}</p>
+        </section>
+        {% endif %}
+
+        <footer>
+            Educational simulation only. No real links or credentials are used.
+        </footer>
+    </main>
+</body>
+</html>
